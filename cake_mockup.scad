@@ -69,8 +69,9 @@ pole_at = 48;         // sketch x of the pole: through the middle of the saddle
 
 /* [View] */
 // the whole display, or one part on its own, standing on Z 0
-// (roof.scad picks "roof", carousel_base.scad "base")
-part = "stack"; // [stack, roof, base]
+// (roof.scad picks "roof", carousel_base.scad "base"; "none" draws nothing, for
+// a file that includes this one only for its sizes and the horse's profile)
+part = "stack"; // [stack, roof, base, none]
 // slice the whole thing in half to read the stack
 section = false;
 // show a single horse, side on, to judge its shape
@@ -188,6 +189,9 @@ if (part == "roof")
     roof();
 else if (part == "base")
     carousel_base();
+else if (part == "none") {
+    // nothing: carousel_stencil.scad draws its own 2D shape
+}
 else if (horse_only)
     rotate([90, 0, 0]) {
         color("Ivory") linear_extrude(horse_t, center = true) polygon(fit(horse_sk));
