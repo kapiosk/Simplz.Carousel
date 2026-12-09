@@ -21,6 +21,16 @@
 //  none, with the horses (carousel_outline.svg) and as the outer shape only
 //  (carousel_outline_plain.svg, windows = false).
 //
+//  The *_2mm.svg / .png files are the same exports drawn with a 2 mm line in
+//  place of OpenSCAD's 0.5 mm, made by svg_stroke.py:
+//      python svg_stroke.py 2 svg/carousel_outline.svg svg/carousel_outline_plain.svg svg/carousel_stencil.svg
+//
+//  stl/carousel_stencil_bridged.stl is a printable stencil made from
+//  png/carousel_silhouette.png (with a white margin added) by the Simplz SVG
+//  Cutter site's stencil mode, cookies.nuclearrepublic.club, with its automatic
+//  bridges: a 1 mm plate, 109.7 x 120 mm, carousel 100 mm tall, 1.2 mm bridges.
+//  png/carousel_stencil_bridged_preview.png is the site's preview of it.
+//
 //  The horse is the one in cake_mockup.scad, read from there.
 // =============================================================================
 
