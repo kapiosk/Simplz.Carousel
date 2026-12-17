@@ -9,7 +9,7 @@ Units: 1 unit = 0.9 mm when the longest side is made 9 cm (both designs are 100 
 OpenSCAD reads fills only, so turn the _inner strokes into fills before use, e.g. with Inkscape:
     inkscape <name>_inner.svg --actions="select-all:all;object-to-path;object-stroke-to-path;export-filename:<name>_inner_filled.svg;export-plain-svg;export-do"
 The cutters and stamps in stl/ were made from _outer.svg and _inner_filled.svg with the Simplz.OpenSCAD MCP tools
-convert_svg_to_cutter and convert_svg_to_stamp (sizeCm 9, mirror on).
+convert_svg_to_cutter and convert_svg_to_stamp (sizeCm 9, mirror on; lineWidenMm 0 for the stamps, so lines stay as drawn).
 """
 import math
 import sys
@@ -20,8 +20,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 FILLED = len(sys.argv) > 2 and sys.argv[2] == "filled"   # for OpenSCAD: no background, 1 unit = 1 mm, outer shape file
 MM = 1.0 if FILLED else 0.9
 RING = 1.8      # cookie outline stroke
-LINE = 1.2      # detail lines
-THIN = 1.0      # poles, roof panel lines
+LINE = 1.0      # detail lines
+THIN = 0.9      # poles, roof panel lines
 
 
 def catmull(pts, closed=True, t=0.5):
