@@ -10,6 +10,8 @@ OpenSCAD reads fills only, so turn the _inner strokes into fills before use, e.g
     inkscape <name>_inner.svg --actions="select-all:all;object-to-path;object-stroke-to-path;export-filename:<name>_inner_filled.svg;export-plain-svg;export-do"
 The cutters and stamps in stl/ were made from _outer.svg and _inner_filled.svg with the Simplz.OpenSCAD MCP tools
 convert_svg_to_cutter and convert_svg_to_stamp (sizeCm 9, mirror on; lineWidenMm 0 for the stamps, so lines stay as drawn).
+The square stamp has no border (its _inner leaves the cookie's outline out) and a handle (handle on): a separate knob,
+stl/carousel_cookie_square_stamp_handle.stl, glued into the socket in the stamp's back.
 """
 import math
 import sys
@@ -42,7 +44,10 @@ def poly_d(poly):
     return "M " + " L ".join("%.2f %.2f" % p for p in zip(xs, ys)) + " Z"
 
 
-def svg(w, h, body, name, margin=6, outer=None):
+def svg(w, h, body, name, margin=6, outer=None, border=""):
+    """border: the cookie's outline, drawn in the line art but left out of the stamp's raised pattern."""
+    if not FILLED:
+        body = border + body
     mm = MM
     if FILLED and outer is not None:   # scale so the cookie's largest side is exactly 100 mm
         x0, y0, x1, y1 = outer.buffer(RING / 2, join_style=1).bounds
@@ -126,7 +131,8 @@ def square():
               [Point(x, y).buffer(r, 64) for y in ys[1:-1] for x in (xs[0], xs[-1])]
     shape = unary_union(circles + [box(xs[0], ys[0], xs[-1], ys[-1])])
     shape = shape.buffer(1.5, join_style=1).buffer(-1.5, join_style=1)   # round the notches between scallops
-    b = path(poly_d(shape), RING)
+    border = path(poly_d(shape), RING)
+    b = ""
     cx = 50
     # flag
     b += line(cx, 2.5, cx, 9, THIN)
@@ -153,7 +159,7 @@ def square():
     b += rect(cx - 36, 78.5, 72, 7.5, 1.5)
     for i in range(14):
         b += dot(cx - 32.5 + i * 65 / 13, 82.3, 1.1)
-    svg(W, H, b, "carousel_cookie_square", outer=shape)
+    svg(W, H, b, "carousel_cookie_square", outer=shape, border=border)
 
 
 # ======================= tall cookie (unicorn) =======================
