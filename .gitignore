@@ -10,7 +10,7 @@ out/
 # ...and the stencil's PNG exports
 !png/*.png
 # ...and the exported parts in stl/, ready to print or view without OpenSCAD
-!stl/*.stl
+!stl/**/*.stl
 
 # FreeCAD
 *.FCStd
